@@ -1,0 +1,18 @@
+<h2>Max GDP per Capita (per Country)</h2>
+<div *ngIf="loading">Loading…</div>
+<div *ngIf="error" style="color:#b00">{{error}}</div>
+
+<table *ngIf="!loading && !error" border="1" cellpadding="6" cellspacing="0">
+  <thead>
+  <tr><th>Country</th><th>Code3</th><th>Year</th><th>Population</th><th>GDP</th></tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let r of rows">
+    <td>{{ r.name }}</td>
+    <td>{{ r.countryCode3 }}</td>
+    <td>{{ r.year }}</td>
+    <td>{{ r.population | number }}</td>
+    <td>{{ r.gdp | number:'1.0-0' }}</td>
+  </tr>
+  </tbody>
+</table>

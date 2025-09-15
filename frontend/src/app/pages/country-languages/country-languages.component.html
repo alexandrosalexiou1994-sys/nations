@@ -1,0 +1,10 @@
+<a routerLink="/countries">← Back</a>
+<h2>Languages in {{ code2 }}</h2>
+<div *ngIf="loading">Loading…</div>
+<div *ngIf="error" style="color:#b00">{{error}}</div>
+
+<ul *ngIf="!loading && !error">
+  <li *ngFor="let l of languages">
+    {{ l.language }} <small *ngIf="l.official">(official)</small>
+  </li>
+</ul>

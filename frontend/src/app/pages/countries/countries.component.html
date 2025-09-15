@@ -1,0 +1,17 @@
+<h2>Countries</h2>
+<div *ngIf="loading">Loading…</div>
+<div *ngIf="error" style="color:#b00">{{error}}</div>
+
+<table *ngIf="!loading && !error" border="1" cellpadding="6" cellspacing="0">
+  <thead>
+  <tr><th>Name</th><th>Area</th><th>Code2</th><th>Languages</th></tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let c of countries">
+    <td>{{ c.name }}</td>
+    <td>{{ c.area ?? '—' }}</td>
+    <td>{{ c.countryCode2 }}</td>
+    <td><a [routerLink]="['/countries', c.countryCode2, 'languages']">view</a></td>
+  </tr>
+  </tbody>
+</table>

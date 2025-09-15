@@ -1,0 +1,76 @@
+<h2>Stats with Filters</h2>
+
+<form [formGroup]="form" (ngSubmit)="search(true)"
+      style="display:flex; gap:12px; align-items:end; flex-wrap:wrap; margin-bottom:12px;">
+
+  <label>
+    Region<br>
+    <select formControlName="regionId">
+      <option value="">-- All --</option>
+      <option *ngFor="let r of regions" [value]="r.regionId">{{ r.name }}</option>
+    </select>
+  </label>
+
+  <label>
+    From Year<br>
+    <input type="number" formControlName="fromYear" placeholder="e.g. 2005" min="0">
+  </label>
+  <label>
+    To Year<br>
+    <input type="number" formControlName="toYear" placeholder="e.g. 2015" min="0">
+  </label>
+
+
+
+  <!-- Disable Search when invalid -->
+  <button type="submit" [disabled]="form.invalid">Search</button>
+  <button type="button" (click)="clear()">Clear</button>
+
+  <!-- page size -->
+  <span style="margin-left:auto"></span>
+  <label>
+    Page size<br>
+    <!-- Use a template ref to read the value, no TypeScript cast needed -->
+    <select #sizeSel [value]="size" (change)="changeSize(sizeSel.value)">
+      <option>10</option>
+      <option>25</option>
+      <option>50</option>
+      <option>100</option>
+    </select>
+  </label>
+</form>
+
+<div *ngIf="loading">Loading…</div>
+<div *ngIf="error" style="color:#b00">{{ error }}</div>
+
+<p *ngIf="!loading && !error">
+  Total: {{ total | number }} • Page {{ page + 1 }} / {{ pagesTotal() }}
+</p>
+
+<table *ngIf="!loading && !error" border="1" cellpadding="6" cellspacing="0" style="width:100%;">
+  <thead>
+  <tr>
+    <th>Continent</th>
+    <th>Region</th>
+    <th>Country</th>
+    <th>Year</th>
+    <th>Population</th>
+    <th>GDP</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let r of rows">
+    <td>{{ r.continent }}</td>
+    <td>{{ r.region }}</td>
+    <td>{{ r.country }}</td>
+    <td>{{ r.year }}</td>
+    <td>{{ r.population | number }}</td>
+    <td>{{ r.gdp | number:'1.0-0' }}</td>
+  </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !error" style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+  <button (click)="prev()" [disabled]="page === 0">Prev</button>
+  <button (click)="next()" [disabled]="page + 1 >= pagesTotal()">Next</button>
+</div>

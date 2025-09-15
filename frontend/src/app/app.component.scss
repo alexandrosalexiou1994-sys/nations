@@ -1,0 +1,27 @@
+.nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+
+  a {
+    text-decoration: none;
+    //color: red; // todo, just for debug purposes
+    //background-color: yellow; // // todo, just for debug purposes
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background .15s ease;
+
+    &:hover { background: #f3f4f6; }
+    &.active { background: #e8f0ff; color: #0b57d0; }
+  }
+
+  .spacer { margin-left: auto; }
+}
+
+.page {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 16px;
+}

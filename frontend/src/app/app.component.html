@@ -1,0 +1,10 @@
+<nav class="nav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/countries" routerLinkActive="active">Countries</a>
+  <a routerLink="/max-ratio" routerLinkActive="active">Max GDP/Capita</a>
+  <a routerLink="/stats" routerLinkActive="active">Stats (Filters)</a>
+</nav>
+
+<main class="page">
+  <router-outlet></router-outlet>
+</main>
